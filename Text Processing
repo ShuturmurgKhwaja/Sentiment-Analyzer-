@@ -1,0 +1,59 @@
+#NLP Text Processing : SENTIMENT ANALYZER
+
+import re 
+import string
+from nltk.tokenize import word_tokenize
+import nltk
+nltk.download('punkt_tab')
+from nltk.corpus import stopwords
+nltk.download('stopwords')
+from nltk.stem import WordNetLemmatizer
+nltk.download('wordnet')
+Lemmatizer = WordNetLemmatizer()
+
+
+#text cleaning block
+def Text_Cleaner(text):
+  text = text.lower() #lowercase
+  text = re.sub(r'\d+','',text) #remove digits
+  text = re.sub(r'[^\w\s]','',text) #remove punctuation
+  text = text.translate(str.maketrans('','',string.punctuation)) #remove punctuation ; I HOPE WE DON'T HAVE TO REMOVE HTML TAGS OR ANYTHING ELSE IN THIS PROJECT
+  return text
+
+#text preprocessing
+
+SampleData=["The course was very helpful and informative",
+"I found the lectures boring and too fast",
+"It was okay nothing special",
+"The instructor explained concepts clearly",
+"I did not like the teaching style",
+"The assignments were manageable",
+"The syllabus was average",
+"The class was too slow and repetitive",
+"I really enjoyed the interactive sessions",
+"It was fine"]
+
+Cleaned_Data = [ Text_Cleaner(text) for text in SampleData]
+print(Cleaned_Data)
+
+#Tokenization block
+Tokenized_Data = [word_tokenize(text) for text in Cleaned_Data]
+print(Tokenized_Data)
+
+#Stop Words Removal Block
+Stop_words = set(stopwords.words('english'))
+
+for line in Tokenized_Data:
+  for word in line:
+    if word in Stop_words:
+      line.remove(word)
+print(Tokenized_Data)
+
+
+#Lemmatization
+lemmatized_data = []
+for line in Tokenized_Data:
+  Lemmatized_Line = []
+  for word in line:
+    Lemmatized_Line.append(Lemmatizer.lemmatize(word))
+print(lemmatized_data) #No change was visible in the given dataset as all are already in base form
